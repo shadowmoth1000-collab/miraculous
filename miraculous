@@ -2,115 +2,110 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIRACULOUS FINAL - القوى للكل</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIRACULOUS - لعبة الدعسوقة</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#2a0a4a;font-family:Arial;color:white;overflow:hidden;display:flex;justify-content:center}
-#wrap{width:100%;max-width:950px;text-align:center}
-canvas{background:linear-gradient(#4c1d95,#1e1b4b);border:4px solid #facc15;border-radius:16px;max-width:96vw;display:none}
-.screen{padding:12px}
-h1{font-size:27px;color:#facc15;text-shadow:0 0 20px #a855f7}
-h1 span{color:#ec4899}
-.btn{padding:11px 18px;margin:5px;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer}
-.purple{background:#a855f7;color:white}.pink{background:#ec4899;color:white}.yellow{background:#facc15}
-.red{background:#ef4444;color:white}.green{background:#22c55e;color:white}.blue{background:#3b82f6;color:white}.orange{background:#f97316;color:white}.gray{background:#666;color:white}.cyan{background:#06b6d4;color:white}
-.card{display:inline-block;background:#ffffff22;border:2px solid #ffffff55;border-radius:14px;padding:10px;margin:6px;width:160px;cursor:pointer;vertical-align:top}
-.card.locked{opacity:.6}
-.card div{font-size:45px}
-input{padding:12px;border-radius:12px;border:none;font-size:16px;margin:6px;width:220px;text-align:center}
-#hud{display:none;justify-content:space-between;padding:8px 10px;font-weight:bold;background:#00000066;border-radius:12px;margin:5px;font-size:13px}
-.bar{width:100px;height:12px;background:#333;border-radius:10px;overflow:hidden;display:inline-block}
-.bar i{display:block;height:100%;background:#ef4444}
-.controls{display:none;gap:5px;justify-content:center;margin-top:6px;flex-wrap:wrap}
-.controls button{padding:9px 12px;border-radius:10px;border:none;font-weight:bold;font-size:13px}
-#freeTools{display:none;gap:5px;justify-content:center;margin-top:6px;flex-wrap:wrap}
-#freeTools button{padding:9px 11px;border-radius:10px;border:none;font-weight:bold;font-size:12px}
-#boxPanel,#taskPanel,#outfitPanel,#trialPanel,#powerPanel{display:none;background:#1e1b4b;border:2px solid #a855f7;border-radius:14px;padding:10px;margin:5px;text-align:right}
-.miraItem,.powerItem{display:inline-block;background:#ffffff15;border:2px solid #ffffff33;border-radius:12px;padding:8px;margin:5px;width:135px;text-align:center;vertical-align:top}
-.miraItem.owned{border-color:#22c55e;background:#22c55e22}
-.powerItem.owned{border-color:#facc15;background:#facc1522}
-.task{background:#ffffff10;border-radius:10px;padding:6px;margin:4px;font-size:14px}
-.task.done{background:#22c55e33}
-#drawCanvas{background:white;border-radius:12px;cursor:crosshair}
-.colorBtn{width:28px;height:28px;border-radius:50%;border:2px solid white;cursor:pointer;display:inline-block;margin:3px}
-#powerBar{display:none;font-size:13px;background:#00000066;border-radius:10px;padding:5px;margin:4px}
+body{background:#2a0a4a;color:white;text-align:center;font-family:Arial;margin:0;padding:10px}
+h1{margin:5px}
+input{padding:10px;border-radius:10px;border:none;text-align:center;font-size:16px}
+button{padding:12px 16px;margin:5px;border-radius:12px;border:none;font-weight:bold;font-size:16px;cursor:pointer}
+.y{background:#facc15}
+.p{background:#ec4899;color:white}
+.g{background:#22c55e;color:white}
+#game{width:95%;max-width:600px;height:320px;background:linear-gradient(#1a0533,#111);margin:10px auto;border:3px solid #facc15;border-radius:15px;position:relative;overflow:hidden}
+#lady{font-size:50px;position:absolute;bottom:10px;left:40%;transition:left .15s}
+#akuma{font-size:40px;position:absolute;top:10px;left:50%;transition:all .4s}
+#msg{height:24px;font-weight:bold;color:#facc15}
 </style>
 </head>
 <body>
-<div id="wrap">
-<div id="loginScreen" class="screen">
-<h1>🦋 MIRACULOUS <span>🐞</span> FINAL - القوى للكل</h1>
-<p>القوة اللي تشتريها بتنفع مع أي ميراكولوس وأي شخصية!</p>
-<p>🌌 30 🦋 | ⏰ 30 🦋 | 🔥 20 🦋 | ⚡ 20 🦋 | 🧊 18 🦋 | 💧 12 🦋 | 🌪️ 12 🦋 | 🌍 10 🦋 | ✨ 10 🦋 | 🌑 12 🦋</p>
-<div style="font-size:65px">🦋🐞🌌💧🧊🔥⚡</div>
-<div id="welcomeBack" style="display:none;background:#22c55e33;border:2px solid #22c55e;border-radius:12px;padding:8px;margin:8px"></div>
-<h2>هتدخل ازاي؟</h2>
-<button class="btn yellow" onclick="showGuest()">👤 ادخل كضيف</button>
-<button class="btn green" onclick="showAccount()">🔐 ادخل بحساب</button>
-<div id="guestBox" style="display:none"><input id="guestName" placeholder="اكتب اسمك..."><br><button class="btn yellow" onclick="loginGuest()">دخول كضيف ▶</button></div>
-<div id="accountBox" style="display:none"><input id="accName" placeholder="اسم الحساب"><br><input id="accPass" type="password" placeholder="كلمة السر"><br><button class="btn green" onclick="loginAccount()">دخول / انشاء حساب 🔐</button></div>
-<p id="saveMsg" style="font-size:13px;color:#22c55e">💾 بيحفظ تقدمك تلقائي</p>
-</div>
-<div id="genderScreen" class="screen" style="display:none">
-<h2>أهلاً بيك يا <span id="playerNameDisplay">بطل</span>! 👋</h2>
-<h2>انت ولد ولا بنت؟</h2>
-<div class="card" onclick="pickGender('boy')"><div>🦋</div><b>ولد</b><br>شادو موث</div>
-<div class="card" onclick="pickGender('girl')"><div>🐞</div><b>بنت</b><br>الدعسوقة</div>
-<br><button class="btn purple" onclick="back('loginScreen')">رجوع</button>
-</div>
-<div id="charScreen" class="screen" style="display:none">
-<h2 id="charTitle">اختار شخصيتك</h2>
-<p style="font-size:13px">كل شخصية ليها فلوسها وميراكولوس الخاص بيها - بس القوى بتنفع مع الكل! ⚡</p>
-<div id="chars"></div><br>
-<button class="btn orange" onclick="openOutfit()">👕 صمم زي جديد - ارسمه!</button><br>
-<button class="btn purple" onclick="back('genderScreen')">رجوع</button>
-</div>
-<div id="modeScreen" class="screen" style="display:none">
-<h2>هتلعب ازاي يا <span class="pName">بطل</span>؟</h2>
-<button class="btn green" onclick="startGame('solo')">🎮 لوحدي - 5 مستويات</button><br>
-<button class="btn blue" onclick="startGame('ai')">🤖 ضد ذكاء اصطناعي</button><br>
-<button class="btn pink" onclick="startGame('2p')">👯 أنا وصاحبي</button><br>
-<button class="btn orange" onclick="startGame('free')">🕹️ الساحة الحرة - جرب القوى!</button><br>
-<button class="btn red" onclick="clearSave()">🗑️ امسح الحفظ</button>
-<button class="btn purple" onclick="back('charScreen')">رجوع</button>
-</div>
-<div id="hud">
-<div><span id="p1Name">🦋</span> <div class="bar"><i id="hp1" style="width:100%"></i></div> ⭐<span id="score1">0</span></div>
-<div>👤 <b id="hudPlayer">ضيف</b> | 🦋 <b id="butterCoins" style="color:#c084fc">0</b> | <span id="lvlText">المرحلة <b id="lvl">1</b></span> | 👾 <b id="monsters">0</b></div>
-<div><button class="btn purple" style="padding:6px 10px;font-size:12px" onclick="toggleBox()">📦 الصندوق</button> <button class="btn cyan" style="padding:6px 10px;font-size:12px" onclick="togglePowers()">⚡ القوى</button> <button class="btn yellow" style="padding:6px 10px;font-size:12px" onclick="toggleTasks()">📋 المهام</button></div>
-</div>
-<div id="powerBar">⚡ قوتك الحالية: <b id="curPower">عادية</b> | دوس 1-0 لتغيير القوة | <span id="powerEffect"></span><br><small>القوة بتنفع مع أي ميراكولوس وأي شخصية معاك!</small></div>
-<div id="boxPanel"><h3>📦 صندوق الميراكولوس - <span id="boxCharName"></span></h3><div id="miraList"></div><button class="btn red" onclick="toggleBox()">اقفل ❌</button></div>
-<div id="powerPanel"><h3>⚡ قوى الميراكولوس - بتنفع مع الكل! - اشتري بعملة الفراشة 🦋</h3><p style="font-size:13px">💰 الأسعار على حسب الأهمية: الفضائية والوقت أغلى حاجة 30 🦋 - النار والبرق 20 🦋 - الباقي رخيص 10-18 🦋</p><div id="powerList"></div><button class="btn red" onclick="togglePowers()">اقفل ❌</button></div>
-<div id="taskPanel"><h3>📋 المهام</h3><div id="taskList"></div><button class="btn red" onclick="toggleTasks()">اقفل ❌</button></div>
-<div id="outfitPanel"><h3>👕 صمم زي جديد</h3><div><span class="colorBtn" style="background:#ef4444" onclick="drawColor='#ef4444'"></span><span class="colorBtn" style="background:#a855f7" onclick="drawColor='#a855f7'"></span><span class="colorBtn" style="background:#facc15" onclick="drawColor='#facc15'"></span><span class="colorBtn" style="background:#22c55e" onclick="drawColor='#22c55e'"></span><span class="colorBtn" style="background:#3b82f6" onclick="drawColor='#3b82f6'"></span><span class="colorBtn" style="background:#06b6d4" onclick="drawColor='#06b6d4'"></span><span class="colorBtn" style="background:#111" onclick="drawColor='#111'"></span><button class="btn gray" onclick="clearDraw()">امسح 🧹</button></div><canvas id="drawCanvas" width="300" height="180"></canvas><br><button class="btn green" onclick="saveOutfit()">✅ احفظ الزي والبسه</button><button class="btn red" onclick="closeOutfit()">اقفل ❌</button></div>
-<div id="trialPanel"><h3>👀 عرض تجربة - <span id="trialName"></span></h3><div id="trialView" style="font-size:90px;margin:10px"></div><p id="trialDesc"></p><p style="color:#facc15">⚠️ تجربة بس! مش هتقدر تلعب بيها غير لما تشتريها بـ 30 🦋</p><button class="btn yellow" onclick="buyCharTrial()">اشتري بـ 30 🦋</button><button class="btn red" onclick="closeTrial()">اقفل ❌</button></div>
-<canvas id="game" width="900" height="500"></canvas>
-<div id="freeTools"><button class="red" onclick="spawnEnemy()">👾 وحش</button><button class="orange" onclick="spawnBoss()">👹 بوس</button><button class="yellow" onclick="spawnCoins()">🦋 عملات</button><button class="green" onclick="heal()">💚 دم</button><button class="purple" onclick="changeChar()">🔄 شخصية</button><button class="blue" onclick="superPower()">⚡ خارقة</button><button class="pink" onclick="clearEnemies()">🧹 امسح</button><button class="yellow" onclick="giveCoins()">🦋 +10</button></div>
-<div class="controls" id="ctrls"><button onclick="keys.ArrowLeft=true;setTimeout(()=>keys.ArrowLeft=false,150)">◀</button><button onclick="keys.ArrowRight=true;setTimeout(()=>keys.ArrowRight=false,150)">▶</button><button class="yellow" onclick="jump(0)">نط / طير 🦋</button><button class="red" onclick="attack(0)">ضرب 🔥</button><button class="purple" onclick="doDash()">داش ⚡</button><button class="blue" onclick="doShield()">درع 🛡️</button><button class="cyan" onclick="usePower()">استخدم القوة ⚡</button><button class="green" onclick="location.reload()">إعادة</button></div>
-<p id="hint" style="display:none">P1: أسهم + مسافة للطيران + F + Shift + G + 1-0 للقوى | P2: WASD + Q | 1=فضائية 2=مائية 3=جليدية 4=نارية 5=برق 6=رياح 7=أرض 8=نور 9=ظل 0=وقت</p>
-</div>
+<h1>🦋 MIRACULOUS 🐞</h1>
+<p>اسمك: <input id="n" placeholder="اكتب اسمك"></p>
+<p>نقاط: <span id="s">0</span> | فراشات: <span id="c">0</span> | مستوى: <span id="lvl">1</span> | وقت: <span id="t">60</span></p>
+<p id="msg">امسك الأكوما قبل ما الوقت يخلص!</p>
+<div id="game"><div id="akuma">🦋</div><div id="lady">🐞</div></div>
+<br>
+<button class="y" onclick="move(-10)">⬅️</button>
+<button class="y" onclick="move(10)">➡️</button>
+<button class="p" onclick="hit()">امسك الأكوما ✨</button>
+<button class="g" onclick="power()">استخدم القوة 🔥</button>
+<button class="y" onclick="restart()">العب تاني 🔄</button>
+
 <script>
-let playerName='ضيف',accountKey='guest';
-let myGender='boy',myChar=null,mode='solo',musicOn=false,audioCtx=null,isFree=false,superMode=false,shieldOn=false,invisible=false,slowTime=false;
-let butterCoins=0,kills=0,dashCount=0,starsGot=0,bossKills=0,totalScore=0,savedLevel=1;
-let owned={fly:false,shield:false,super:false,cat:false,fox:false,bee:false};
-let customOutfit=null,drawColor='#ef4444',trialChar=null,curPowerId='normal';
-let charData={};
-let globalPowersOwned={};
-function getCharData(n){if(!charData[n])charData[n]={coins:0,owned:{fly:false,shield:false,super:false,cat:false,fox:false,bee:false},miraOwned:[false,false,false,false,false,false],tasksDone:[false,false,false,false,false],level:1,score:0,unlocked:false};return charData[n];}
-function showGuest(){document.getElementById('guestBox').style.display='block';document.getElementById('accountBox').style.display='none';}
-function showAccount(){document.getElementById('accountBox').style.display='block';document.getElementById('guestBox').style.display='none';}
-function loginGuest(){let n=document.getElementById('guestName').value.trim()||'ضيف';playerName=n;accountKey='guest_'+n;loadAll();updateNameUI();back('genderScreen');}
-function loginAccount(){let n=document.getElementById('accName').value.trim(),p=document.getElementById('accPass').value.trim();if(!n||!p){alert('اكتب اسم الحساب وكلمة السر!');return;}playerName=n;accountKey='acc_'+n+'_'+p;let ex=localStorage.getItem(accountKey);if(ex)alert('أهلاً بيك تاني يا '+n+'! 💾');else alert('عملنا حساب جديد يا '+n+'! 🎉');loadAll();updateNameUI();back('genderScreen');}
-function updateNameUI(){document.querySelectorAll('.pName').forEach(e=>e.textContent=playerName);document.getElementById('playerNameDisplay').textContent=playerName;document.getElementById('hudPlayer').textContent=playerName;}
-function saveProgress(){try{if(myChar){let cd=getCharData(myChar.name);cd.coins=butterCoins;cd.owned={...owned};cd.miraOwned=miraBox.map(m=>m.owned);cd.tasksDone=tasks.map(t=>t.done);cd.level=level;cd.score=totalScore;cd.unlocked=true;}let data={playerName,charData,myGender,myCharName:myChar?myChar.name:null,customOutfit,globalPowersOwned,time:Date.now()};localStorage.setItem(accountKey,JSON.stringify(data));localStorage.setItem('miraculous_last_account',accountKey);let el=document.getElementById('saveMsg');if(el)el.textContent='💾 اتحفظ! '+playerName+' - '+new Date().toLocaleTimeString('ar-EG');}catch(e){}}
-function loadAll(){try{let raw=localStorage.getItem(accountKey);if(!raw)return;let d=JSON.parse(raw);charData=d.charData||{};myGender=d.myGender||'boy';customOutfit=d.customOutfit||null;globalPowersOwned=d.globalPowersOwned||{};powers.forEach(p=>{p.owned=!!globalPowersOwned[p.id];});if(d.myCharName){let list=myGender==='boy'?charsBoy:charsGirl;let f=list.find(c=>c.name===d.myCharName);if(f)myChar=f;}if(myChar){let cd=getCharData(myChar.name);butterCoins=cd.coins;owned={...cd.owned};savedLevel=cd.level||1;totalScore=cd.score||0;miraBox.forEach((m,i)=>{m.owned=cd.miraOwned[i]||false;});tasks.forEach((t,i)=>{t.done=cd.tasksDone[i]||false;});}}catch(e){}}
-function showWelcome(){let last=localStorage.getItem('miraculous_last_account');if(last){let raw=localStorage.getItem(last);if(raw){let d=JSON.parse(raw);document.getElementById('welcomeBack').style.display='block';document.getElementById('welcomeBack').innerHTML='👋 أهلاً بيك تاني يا <b>'+d.playerName+'</b>! آخر مرة كنت بتلعب بـ <b>'+(d.myCharName||'شخصية')+'</b>';}}}
-function clearSave(){if(confirm('تمسح حفظ '+playerName+'؟')){localStorage.removeItem(accountKey);location.reload();}}
-setInterval(saveProgress,1000);window.addEventListener('beforeunload',saveProgress);
-let powers=[
-{id:'space',name:'القوة الفضائية',emoji:'🌌',price:30,level:'أقوى قوة!',desc:'تطير في الفضاء وتضرب نجوم',owned:false},
-{id:'time',name:'قوة الوقت',emoji:'⏰',price:30,level:'أقوى قوة!',desc:'تبطّأ الوقت والوحوش بطيئة',owned:false},
-{id:'fire',name:'القوة النارية',emoji:'🔥',price:20,level:'ق
+let x=40, s=0, c=0, time=60, lvl=1, gameOver=false;
+let akumaEl = document.getElementById('akuma');
+let ladyEl = document.getElementById('lady');
+
+document.getElementById('n').value = localStorage.getItem('mira_name') || '';
+
+function move(d){
+  x = Math.max(0, Math.min(85, x + d));
+  ladyEl.style.left = x + '%';
+}
+document.addEventListener('keydown', e=>{
+  if(e.key === 'ArrowLeft') move(-10);
+  if(e.key === 'ArrowRight') move(10);
+  if(e.key === ' ') hit();
+});
+
+function getName(){
+  let name = document.getElementById('n').value.trim() || 'بطلة';
+  localStorage.setItem('mira_name', name);
+  return name;
+}
+
+function hit(){
+  if(gameOver) return;
+  // لازم تكون قريب من الأكوما عشان تمسكها
+  let akumaX = parseFloat(akumaEl.style.left || 50);
+  if(Math.abs(akumaX - x) < 18){
+    s+=10; c+=1;
+    lvl = 1 + Math.floor(c / 5);
+    document.getElementById('s').innerText = s;
+    document.getElementById('c').innerText = c;
+    document.getElementById('lvl').innerText = lvl;
+    document.getElementById('msg').innerText = 'برافو يا '+getName()+'! مسكت الأكوما! ✨';
+    moveAkuma();
+  } else {
+    document.getElementById('msg').innerText = 'قرب أكتر يا '+getName()+'! الأكوما بعيدة 😅';
+  }
+}
+
+function power(){
+  if(gameOver) return;
+  s+=20;
+  document.getElementById('s').innerText = s;
+  document.getElementById('msg').innerText = 'قوة نارية! 🔥 +20';
+}
+
+function moveAkuma(){
+  akumaEl.style.left = Math.random()*80 + '%';
+  akumaEl.style.top = (Math.random()*40) + 'px';
+}
+
+function restart(){
+  x=40; s=0; c=0; time=60; lvl=1; gameOver=false;
+  document.getElementById('s').innerText='0';
+  document.getElementById('c').innerText='0';
+  document.getElementById('lvl').innerText='1';
+  document.getElementById('t').innerText='60';
+  document.getElementById('msg').innerText='يلا نبدأ من جديد!';
+  ladyEl.style.left='40%';
+}
+
+setInterval(()=>{
+  if(!gameOver) moveAkuma();
+}, Math.max(600, 2000 - (lvl*200)));
+
+setInterval(()=>{
+  if(gameOver) return;
+  time--;
+  document.getElementById('t').innerText = time;
+  if(time<=0){
+    gameOver=true;
+    document.getElementById('msg').innerText = 'خلص الوقت! يا '+getName()+' جمعت '+s+' نقطة و '+c+' أكوما 🏆';
+  }
+},1000);
+</script>
+</body>
+</html>
